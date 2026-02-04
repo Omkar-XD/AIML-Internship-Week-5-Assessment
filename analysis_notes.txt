@@ -1,0 +1,34 @@
+Part B — Feature Ablation Log
+
+Baseline validation accuracy: 0.8467
+
++ age_squared → Δ -0.0047 (non-linear age transform adds limited signal)
++ chol_age_ratio → Δ -0.0012 (ratio feature slightly noisy in isolation)
++ high_bp → Δ +0.0000 (medical threshold feature preserves baseline performance)
++ thalach_age_interaction → Δ -0.0024 (interaction effect not captured well by linear model)
+
+
+Part C — Hyperparameter Tuning
+
+Manual tuning of Decision Tree max_depth showed underfitting at low depths and overfitting at high depths.
+A focused GridSearch was applied in the range [4, 6, 8].
+
+Best CV accuracy (GridSearch): 0.8469
+
+
+Part D — Cross-Validation & Nested CV
+
+Stratified 5-fold cross-validation results showed consistent performance across folds.
+
+Nested cross-validation (5 outer folds, 3 inner folds):
+Mean accuracy: 0.8405
+Standard deviation: 0.0059
+
+The nested CV score is slightly lower than standard CV, providing a more conservative and reliable estimate of real-world generalization performance. This confirms that hyperparameter tuning did not introduce data leakage.
+
+
+Part E — Model Persistence & Reproducibility
+
+Repeated training and evaluation of the final Decision Tree model produced a validation accuracy of 0.8290.
+The result was identical across multiple runs with fixed random_state values.
+This confirms deterministic behavior and full reproducibility of the modeling pipeline.
